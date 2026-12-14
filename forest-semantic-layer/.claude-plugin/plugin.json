@@ -1,7 +1,7 @@
 {
   "name": "forest-semantic-layer",
   "version": "0.1.0",
-  "description": "Describe a Forest project from its back-end code: Claude pulls what is left to describe in the semantic layer, writes the descriptions, shows you the diff and pushes only once you agree.",
+  "description": "Describe a Forest project from its back-end code: Claude pulls what is left to describe in the semantic layer, writes the descriptions, and shows you the diff. You push once you agree.",
   "author": {
     "name": "Forest",
     "url": "https://forest.app"

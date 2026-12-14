@@ -12,18 +12,25 @@ description: >
 
 Forest keeps a description for each collection, field, action and workflow. AI agents read
 them, through the Forest MCP server, to choose what to query and which action to run. You
-read the back-end code, write the descriptions that are missing, show the user the diff, and
-push once they agree.
+read the back-end code, write the descriptions that are missing, and show the user the diff.
+The user pushes once they agree.
 
 Forest is the only source of truth. The local files are a working copy of it.
 
 ## The loop
 
-1. **Signed in.** Run `forest user`. If it shows no session, run `forest login`: it opens the
-   browser, where the user signs in and approves. Never ask for a password, an email or a
-   token, and never pass `--email`, `--password` or `--token` yourself. If `forest` is
-   missing, or `forest semantic-layer:pull --help` fails, ask the user to run
-   `npm install -g forest-cli` (version 5.32.0 or later).
+1. **Signed in.** Run `forest user`. If it shows no session, run `forest login` in the
+   background or with a long timeout: it prints a link and a confirmation code, tries to open
+   the browser, then waits until the user approves. Give the user the link and the code, since
+   the browser may not open. A failed login still exits 0, so run `forest user` again
+   afterwards to confirm the session. Never ask for a password, an email or a token, and never
+   pass `--email`, `--password` or `--token` yourself. If `forest` is missing, or
+   `forest semantic-layer:pull --help` fails, ask the user to run `npm install -g forest-cli`
+   (version 5.32.0 or later).
+
+   `forest user` only checks that a session is stored, not that it is still valid. When a
+   `semantic-layer` command exits with code 10 ("Please use 'forest login' to sign in"), the
+   session expired: sign in again as above, then run the command again.
 2. **Pull what is left.** `forest semantic-layer:pull --todo -p <projectId>`. Your shell has
    no terminal, so the CLI cannot ask for the project: find its id with
    `forest projects --format json`, and ask the user when several could match. Add
@@ -39,13 +46,19 @@ Forest is the only source of truth. The local files are a working copy of it.
 5. **Check.** `forest semantic-layer:status`. Fix every problem it reports, then run it
    again until there are none.
 6. **Show the diff.** `forest semantic-layer:push --dry-run`. Show the user its output, as
-   it is. List the elements you left empty and why (rule 3 below).
+   it is. List the elements you left empty and why (rule 3 below). When descriptions changed
+   in Forest since the pull, the dry run lists them under "Changed in Forest since your pull"
+   and exits 1. That is expected, not a problem to fix: show that section to the user, who
+   decides at push time.
 7. **The user pushes.** When the user agrees, ask them to run `forest semantic-layer:push`
    in their own terminal, from the same folder. The CLI shows the diff again and asks them
-   to confirm, and to decide on each description changed in Forest since the pull. Never
-   run `push` yourself and never pass `--yes`: the push is saved as the signed-in user, so
-   that user confirms it. Afterwards, run `forest semantic-layer:status` to check nothing is
-   left unpushed.
+   to confirm, then asks once, for all of them together, whether to overwrite the
+   descriptions changed in Forest since the pull. Never run `push` yourself and never pass
+   `--yes`: the push is saved as the signed-in user, so that user confirms it.
+8. **After the push**, run `forest semantic-layer:status`. If the user declined to overwrite,
+   the skipped elements stay under "Local changes", and the next `pull` refuses without
+   `--yes`. Tell the user which elements were skipped, and let them decide whether to pull
+   again with `--yes` themselves, which drops your text for those elements.
 
 Never run `forest semantic-layer:patch`: it writes one description without a diff or a
 confirmation.
