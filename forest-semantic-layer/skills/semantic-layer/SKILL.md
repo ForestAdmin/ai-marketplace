@@ -3,8 +3,9 @@ name: semantic-layer
 description: >
   Describe a Forest project from its back-end code: write the semantic-layer descriptions
   of collections, fields, actions and workflows, so AI agents pick the right ones. Use when
-  the user asks to describe their Forest project, fill or improve the semantic layer, or
-  document collections, fields, actions or workflows for Forest. Drives the
+  the user asks to describe their Forest project, fill or improve the semantic layer,
+  document collections, fields, actions or workflows for Forest, or describe only the
+  priority elements the Semantic Layer page flags. Drives the
   `forest semantic-layer:pull|status|push` commands of the Forest CLI.
 ---
 
@@ -41,11 +42,13 @@ Forest is the only source of truth. The local files are a working copy of it.
 3. **Choose what to describe.** Run `forest semantic-layer:status --json`. It covers the
    whole project, so keep only the `priority` and `leftToDo` entries whose collection you
    pulled. `priority` holds the elements the Semantic Layer page marks as priority, most used
-   first, each as `{ collection, type, name, id }`. When the user asks for the priority
-   elements, describe those, in that order, and leave the others empty; if none is left, say
-   so and describe what `leftToDo` lists. Otherwise, describe what `leftToDo` lists. When the
-   output has no `priority` key, the CLI is older than 5.34.0: ask the user to run
-   `npm install -g forest-cli`, and until then describe what `leftToDo` lists.
+   first, each as `{ collection, type, name, id }`, and only elements still empty. When the
+   user asks for the priority elements, describe those, in that order, and leave the others
+   empty; if none is left, say so and describe what `leftToDo` lists. Otherwise, describe what
+   `leftToDo` lists. When `priority` is `null`, Forest has no priority list yet, because usage
+   is not ready or the user cannot write descriptions: say so, and describe what `leftToDo`
+   lists. When the output has no `priority` key, the CLI is older than 5.34.0: ask the user to
+   run `npm install -g forest-cli`, and until then describe what `leftToDo` lists.
 4. **Read the code.** For each element step 3 chose, find where the back end
    defines it: the model or table, the Forest agent customizations (`addAction`,
    `addField`, smart actions, hooks), the services the action calls. Read enough to know
