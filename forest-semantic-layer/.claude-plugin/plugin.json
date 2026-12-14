@@ -1,0 +1,13 @@
+{
+  "name": "forest-semantic-layer",
+  "version": "0.1.0",
+  "description": "Describe a Forest project from its back-end code: Claude pulls what is left to describe in the semantic layer, writes the descriptions, and shows you the diff. You push once you agree.",
+  "author": {
+    "name": "Forest",
+    "url": "https://forest.app"
+  },
+  "license": "MIT",
+  "homepage": "https://forest.app",
+  "repository": "https://github.com/ForestAdmin/ai-marketplace",
+  "privacyPolicyUrl": "https://forest.app/legal/privacy-policy"
+}
