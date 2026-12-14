@@ -41,6 +41,13 @@ MCP server skill for querying and manipulating Forest Admin **data**: list/searc
 
 Connects your AI client to the Forest Admin **documentation** MCP server (hosted by Mintlify): search and read the docs on demand. Works in any MCP-capable tool, not only Claude.
 
+### forest-semantic-layer
+
+Describe a Forest project from its **back-end code**. Ask Claude to "describe my Forest project": it pulls
+what is left to describe in the semantic layer (`forest semantic-layer:pull --todo`), reads your code, writes
+the descriptions, and shows you the `push --dry-run` diff. You push from your terminal once you agree.
+Needs the Forest CLI 5.32.0 or later (`npm install -g forest-cli`).
+
 > **Migrating?** Earlier releases had a separate `forest-onboarding` plugin — it's now part of `forest`. Install `forest`.
 
 ## Installation
@@ -53,6 +60,7 @@ Connects your AI client to the Forest Admin **documentation** MCP server (hosted
 /plugin install forest-code     # agent customizations (recommended alongside forest)
 /plugin install forest-mcp      # query/manipulate data (optional)
 /plugin install forest-docs     # ask the docs (optional)
+/plugin install forest-semantic-layer  # describe your project from its code (optional)
 ```
 
 Then run `/forest:start` in a project folder.
@@ -79,7 +87,8 @@ ai-marketplace/
 │   └── tooling/                  # maintainer scripts (not loaded as skills)
 ├── forest-code/                  # agent customization code (modern + legacy)
 ├── forest-mcp/                   # data MCP skill
-└── forest-docs/                  # docs MCP
+├── forest-docs/                  # docs MCP
+└── forest-semantic-layer/        # describe a project from its code
 ```
 
 ## License

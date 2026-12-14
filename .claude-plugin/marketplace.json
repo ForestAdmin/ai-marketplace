@@ -25,6 +25,11 @@
       "name": "forest-docs",
       "source": "./forest-docs",
       "description": "Ask anything about Forest: connects to the docs MCP server."
+    },
+    {
+      "name": "forest-semantic-layer",
+      "source": "./forest-semantic-layer",
+      "description": "Describe a Forest project from its back-end code: Claude writes the semantic-layer descriptions, shows the diff, and you push once you agree."
     }
   ]
 }
