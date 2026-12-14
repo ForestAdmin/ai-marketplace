@@ -40,11 +40,12 @@ Forest is the only source of truth. The local files are a working copy of it.
    your own.
 3. **Choose what to describe.** Run `forest semantic-layer:status --json`. Its `priority`
    list holds the elements the Semantic Layer page marks as priority, most used first, each
-   as `{ collection, type, name, id }`. When the user asks for the priority elements, describe
-   those, in that order, and leave the others empty. When it is empty, describe what
+   as `{ collection, type, name, id }`. It covers the whole project, so keep the entries whose
+   collection you pulled. When the user asks for the priority elements, describe those, in
+   that order, and leave the others empty. When it is empty, describe what
    `leftToDo` lists. When the output has no `priority` key, the CLI is older than 5.34.0: ask
    the user to run `npm install -g forest-cli`, and until then describe what `leftToDo` lists.
-4. **Read the code.** For each element left empty in the files, find where the back end
+4. **Read the code.** For each element step 3 chose, find where the back end
    defines it: the model or table, the Forest agent customizations (`addAction`,
    `addField`, smart actions, hooks), the services the action calls. Read enough to know
    what it means for the business, not only its type.
@@ -52,7 +53,8 @@ Forest is the only source of truth. The local files are a working copy of it.
 6. **Check.** `forest semantic-layer:status`. Fix every problem it reports, then run it
    again until there are none.
 7. **Show the diff.** `forest semantic-layer:push --dry-run`. Show the user its output, as
-   it is. List the elements you left empty and why (rule 3 below). When descriptions changed
+   it is. List the elements you left empty and why: the user asked for the priority elements
+   only, or the code says nothing (rule 3 below). When descriptions changed
    in Forest since the pull, the dry run lists them under "Changed in Forest since your pull"
    and exits 1. That is expected, not a problem to fix: show that section to the user, who
    decides at push time.
