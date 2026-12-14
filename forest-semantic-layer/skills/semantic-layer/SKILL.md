@@ -38,13 +38,14 @@ Forest is the only source of truth. The local files are a working copy of it.
    `./forest-semantic-layer/`, one `<collection>.json` per collection. If the pull refuses
    because of local changes not pushed yet, stop and ask the user: never add `--yes` on
    your own.
-3. **Choose what to describe.** Run `forest semantic-layer:status --json`. Its `priority`
-   list holds the elements the Semantic Layer page marks as priority, most used first, each
-   as `{ collection, type, name, id }`. It covers the whole project, so keep the entries whose
-   collection you pulled. When the user asks for the priority elements, describe those, in
-   that order, and leave the others empty. When it is empty, describe what
-   `leftToDo` lists. When the output has no `priority` key, the CLI is older than 5.34.0: ask
-   the user to run `npm install -g forest-cli`, and until then describe what `leftToDo` lists.
+3. **Choose what to describe.** Run `forest semantic-layer:status --json`. It covers the
+   whole project, so keep only the `priority` and `leftToDo` entries whose collection you
+   pulled. `priority` holds the elements the Semantic Layer page marks as priority, most used
+   first, each as `{ collection, type, name, id }`. When the user asks for the priority
+   elements, describe those, in that order, and leave the others empty; if none is left, say
+   so and describe what `leftToDo` lists. Otherwise, describe what `leftToDo` lists. When the
+   output has no `priority` key, the CLI is older than 5.34.0: ask the user to run
+   `npm install -g forest-cli`, and until then describe what `leftToDo` lists.
 4. **Read the code.** For each element step 3 chose, find where the back end
    defines it: the model or table, the Forest agent customizations (`addAction`,
    `addField`, smart actions, hooks), the services the action calls. Read enough to know
