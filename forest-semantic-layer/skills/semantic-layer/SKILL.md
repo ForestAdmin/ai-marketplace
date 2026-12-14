@@ -41,13 +41,16 @@ Forest is the only source of truth. The local files are a working copy of it.
    your own.
 3. **Choose what to describe.** Run `forest semantic-layer:status --json`. It covers the
    whole project, so keep only the `priority` and `leftToDo` entries whose collection you
-   pulled. `priority` holds the elements the Semantic Layer page marks as priority, most used
-   first, each as `{ collection, type, name, id }`, and only elements still empty. When the
+   pulled. `priority` holds the elements the Semantic Layer page marks as priority, in the
+   page's order: most used first, each followed by the priority elements that look like it.
+   Each is `{ collection, type, name, id }`, and only elements still empty are listed. When the
    user asks for the priority elements, describe those, in that order, and leave the others
    empty; if none is left, say so and describe what `leftToDo` lists. Otherwise, describe what
    `leftToDo` lists. When `priority` is `null`, Forest has no priority list yet, because usage
-   is not ready or the user cannot write descriptions: say so, and describe what `leftToDo`
-   lists. When the output has no `priority` key, the CLI is older than 5.34.0: ask the user to
+   is not ready or the user cannot write descriptions. Say so, and before writing anything,
+   ask the user whether they can write descriptions in production, since step 8's push is
+   refused otherwise. Stop if they cannot, and say an Editor must push. Otherwise, describe
+   what `leftToDo` lists. When the output has no `priority` key, the CLI is older than 5.34.0: ask the user to
    run `npm install -g forest-cli`, and until then describe what `leftToDo` lists.
 4. **Read the code.** For each element step 3 chose, find where the back end
    defines it: the model or table, the Forest agent customizations (`addAction`,
@@ -55,7 +58,8 @@ Forest is the only source of truth. The local files are a working copy of it.
    what it means for the business, not only its type.
 5. **Write the descriptions** in the files, following the format below.
 6. **Check.** `forest semantic-layer:status`. Fix every problem it reports, then run it
-   again until there are none.
+   again until there are none. An element left empty on purpose, listed under "Left to do",
+   is not a problem: leave it empty.
 7. **Show the diff.** `forest semantic-layer:push --dry-run`. Show the user its output, as
    it is. List the elements you left empty and why: the user asked for the priority elements
    only, or the code says nothing (rule 3 below). When descriptions changed
