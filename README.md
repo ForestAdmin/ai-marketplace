@@ -46,7 +46,7 @@ Connects your AI client to the Forest Admin **documentation** MCP server (hosted
 Describe a Forest project from its **back-end code**. Ask Claude to "describe my Forest project": it pulls
 what is left to describe in the semantic layer (`forest semantic-layer:pull --todo`), reads your code, writes
 the descriptions, and shows you the `push --dry-run` diff. You push from your terminal once you agree.
-Needs the Forest CLI 5.32.0 or later (`npm install -g forest-cli`).
+Needs the Forest CLI 5.34.0 or later (`npm install -g forest-cli`).
 
 > **Migrating?** Earlier releases had a separate `forest-onboarding` plugin — it's now part of `forest`. Install `forest`.
 

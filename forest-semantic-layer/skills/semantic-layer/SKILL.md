@@ -3,8 +3,9 @@ name: semantic-layer
 description: >
   Describe a Forest project from its back-end code: write the semantic-layer descriptions
   of collections, fields, actions and workflows, so AI agents pick the right ones. Use when
-  the user asks to describe their Forest project, fill or improve the semantic layer, or
-  document collections, fields, actions or workflows for Forest. Drives the
+  the user asks to describe their Forest project, fill or improve the semantic layer,
+  document collections, fields, actions or workflows for Forest, or describe only the
+  priority elements the Semantic Layer page flags. Drives the
   `forest semantic-layer:pull|status|push` commands of the Forest CLI.
 ---
 
@@ -26,7 +27,7 @@ Forest is the only source of truth. The local files are a working copy of it.
    afterwards to confirm the session. Never ask for a password, an email or a token, and never
    pass `--email`, `--password` or `--token` yourself. If `forest` is missing, or
    `forest semantic-layer:pull --help` fails, ask the user to run `npm install -g forest-cli`
-   (version 5.32.0 or later).
+   (version 5.34.0 or later).
 
    `forest user` only checks that a session is stored, not that it is still valid. When a
    `semantic-layer` command exits with code 10 ("Please use 'forest login' to sign in"), the
@@ -38,24 +39,39 @@ Forest is the only source of truth. The local files are a working copy of it.
    `./forest-semantic-layer/`, one `<collection>.json` per collection. If the pull refuses
    because of local changes not pushed yet, stop and ask the user: never add `--yes` on
    your own.
-3. **Read the code.** For each element left empty in the files, find where the back end
+3. **Choose what to describe.** Run `forest semantic-layer:status --json`. It covers the
+   whole project, so keep only the `priority` and `leftToDo` entries whose collection you
+   pulled. `priority` holds the elements the Semantic Layer page marks as priority, in the
+   page's order: most used first, each followed by the priority elements that look like it.
+   Each is `{ collection, type, name, id }`, and only elements still empty are listed. When the
+   user asks for the priority elements, describe those, in that order, and leave the others
+   empty; if none is left, say so and describe what `leftToDo` lists. Otherwise, describe what
+   `leftToDo` lists. When `priority` is `null`, Forest has no priority list yet, because usage
+   is not ready or the user cannot write descriptions. Say so, and before writing anything,
+   ask the user whether they can write descriptions in production, since step 8's push is
+   refused otherwise. Stop if they cannot, and say an Editor must push. Otherwise, describe
+   what `leftToDo` lists. When the output has no `priority` key, the CLI is older than 5.34.0: ask the user to
+   run `npm install -g forest-cli`, and until then describe what `leftToDo` lists.
+4. **Read the code.** For each element step 3 chose, find where the back end
    defines it: the model or table, the Forest agent customizations (`addAction`,
    `addField`, smart actions, hooks), the services the action calls. Read enough to know
    what it means for the business, not only its type.
-4. **Write the descriptions** in the files, following the format below.
-5. **Check.** `forest semantic-layer:status`. Fix every problem it reports, then run it
-   again until there are none.
-6. **Show the diff.** `forest semantic-layer:push --dry-run`. Show the user its output, as
-   it is. List the elements you left empty and why (rule 3 below). When descriptions changed
+5. **Write the descriptions** in the files, following the format below.
+6. **Check.** `forest semantic-layer:status`. Fix every problem it reports, then run it
+   again until there are none. An element left empty on purpose, listed under "Left to do",
+   is not a problem: leave it empty.
+7. **Show the diff.** `forest semantic-layer:push --dry-run`. Show the user its output, as
+   it is. List the elements you left empty and why: the user asked for the priority elements
+   only, or the code says nothing (rule 3 below). When descriptions changed
    in Forest since the pull, the dry run lists them under "Changed in Forest since your pull"
    and exits 1. That is expected, not a problem to fix: show that section to the user, who
    decides at push time.
-7. **The user pushes.** When the user agrees, ask them to run `forest semantic-layer:push`
+8. **The user pushes.** When the user agrees, ask them to run `forest semantic-layer:push`
    in their own terminal, from the same folder. The CLI shows the diff again and asks them
    to confirm, then asks once, for all of them together, whether to overwrite the
    descriptions changed in Forest since the pull. Never run `push` yourself and never pass
    `--yes`: the push is saved as the signed-in user, so that user confirms it.
-8. **After the push**, run `forest semantic-layer:status`. If the user declined to overwrite,
+9. **After the push**, run `forest semantic-layer:status`. If the user declined to overwrite,
    the skipped elements stay under "Local changes", and the next `pull` refuses without
    `--yes`. Tell the user which elements were skipped, and let them decide whether to pull
    again with `--yes` themselves, which drops your text for those elements.
